@@ -63,8 +63,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.kde.org/stable/digikam/9.1.0/digiKam-9.1.0.tar.xz",
-                    "sha256": "a7309191e9a4787853cb3ac4136e4f8d7c044b40338dc42c7e422c37625b72e1",
+                    "url": "https://download.kde.org/stable/digikam/9.2.0/digiKam-9.2.0.tar.xz",
+                    "sha256": "51a1200367364dce79d3e1abe48a9873d1b0a78d2444be21b6de098ec594718f",
                     "x-checker-data": {
                         "is-main-source": true,
                         "type": "anitya",
@@ -861,8 +861,8 @@
                                         {
                                             "type": "git",
                                             "url": "https://github.com/ebiggers/libdeflate",
-                                            "tag": "v1.26",
-                                            "commit": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+                                            "tag": "v1.27",
+                                            "commit": "d168ceba9e89e6db03f463dfb0b05e1cf5dd2cf3",
                                             "x-checker-data": {
                                                 "type": "anitya",
                                                 "project-id": 242778,
@@ -945,8 +945,8 @@
                     "sources": [
                         {
                             "type": "archive",
-                            "url": "https://ftp.fau.de/gnu/gsl/gsl-2.8.tar.gz",
-                            "sha256": "6a99eeed15632c6354895b1dd542ed5a855c0f15d9ad1326c6fe2b2c9e423190",
+                            "url": "https://ftp.fau.de/gnu/gsl/gsl-2.9.tar.gz",
+                            "sha256": "9af74cd9f2dde82f36eb9bab12b6c56e408f2f635f56e0b117cb29ba6dd1b31e",
                             "x-checker-data": {
                                 "type": "anitya",
                                 "project-id": 1267,

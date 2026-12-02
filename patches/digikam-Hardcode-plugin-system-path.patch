@@ -1,0 +1,111 @@
+From f4e2e99d5a94e64eb118b396a057043a89dd6418 Mon Sep 17 00:00:00 2001
+From: ElXreno <elxreno@gmail.com>
+Date: Mon, 15 Dec 2025 01:24:01 +0300
+Subject: [PATCH] Hardcode plugin system path
+
+Rebased onto digiKam 9.2.0, which removed the Qt5 code paths.
+---
+ core/libs/dplugins/setup/dpluginloader_p.cpp           |  3 +--
+ core/tests/dplugins/loadandrun_generic_gui.cpp         |  2 +-
+ core/utilities/geolocation/engine/core/MarbleDirs.cpp  |  4 +---
+ .../geolocation/engine/plugins/PluginManager.cpp       | 10 +++-------
+ 4 files changed, 6 insertions(+), 13 deletions(-)
+
+diff --git a/core/libs/dplugins/setup/dpluginloader_p.cpp b/core/libs/dplugins/setup/dpluginloader_p.cpp
+index 787c3a6..64483fe 100644
+--- a/core/libs/dplugins/setup/dpluginloader_p.cpp
++++ b/core/libs/dplugins/setup/dpluginloader_p.cpp
+@@ -21,7 +21,6 @@
+ #include <QDirIterator>
+ #include <QStandardPaths>
+ #include <QMessageBox>
+-#include <QLibraryInfo>
+ #include <QMetaProperty>
+ #include <QFileInfo>
+ 
+@@ -84,7 +83,7 @@ QFileInfoList DPluginLoader::Private::pluginEntriesList() const
+ 
+     if (dkenv.isEmpty())
+     {
+-        pathList << QLibraryInfo::path(QLibraryInfo::PluginsPath) + QLatin1String("/digikam/");
++        pathList << QLatin1String("/app/lib/plugins/digikam/");
+     }
+     else
+     {
+diff --git a/core/tests/dplugins/loadandrun_generic_gui.cpp b/core/tests/dplugins/loadandrun_generic_gui.cpp
+index e55fbee..d978e64 100644
+--- a/core/tests/dplugins/loadandrun_generic_gui.cpp
++++ b/core/tests/dplugins/loadandrun_generic_gui.cpp
+@@ -37,7 +37,7 @@ int main(int argc, char* argv[])
+ 
+     qCDebug(DIGIKAM_TESTS_LOG) << QLibraryInfo::path(QLibraryInfo::LibrariesPath);
+     qCDebug(DIGIKAM_TESTS_LOG) << QLibraryInfo::path(QLibraryInfo::LibraryExecutablesPath);
+-    qCDebug(DIGIKAM_TESTS_LOG) << QLibraryInfo::path(QLibraryInfo::PluginsPath);
++    qCDebug(DIGIKAM_TESTS_LOG) << QLatin1String("/app/lib/plugins/");
+ 
+     QCommandLineParser parser;
+     parser.addHelpOption();
+diff --git a/core/utilities/geolocation/engine/core/MarbleDirs.cpp b/core/utilities/geolocation/engine/core/MarbleDirs.cpp
+index cd5d690..51a3c22 100644
+--- a/core/utilities/geolocation/engine/core/MarbleDirs.cpp
++++ b/core/utilities/geolocation/engine/core/MarbleDirs.cpp
+@@ -20,7 +20,6 @@
+ 
+ #include <QFile>
+ #include <QCoreApplication>
+-#include <QLibraryInfo>
+ #include <QStandardPaths>
+ 
+ // Local includes
+@@ -184,8 +183,7 @@ QString MarbleDirs::pluginLocalPath()
+ QString MarbleDirs::pluginSystemPath()
+ {
+     return (
+-               QLibraryInfo::path(QLibraryInfo::PluginsPath) +
+-               QLatin1String("/digikam/marble")
++               QLatin1String("/app/lib/plugins/digikam/marble")
+            );
+ }
+ 
+diff --git a/core/utilities/geolocation/engine/plugins/PluginManager.cpp b/core/utilities/geolocation/engine/plugins/PluginManager.cpp
+index 3ab7176..649197c 100644
+--- a/core/utilities/geolocation/engine/plugins/PluginManager.cpp
++++ b/core/utilities/geolocation/engine/plugins/PluginManager.cpp
+@@ -21,7 +21,6 @@
+ #include <QPluginLoader>
+ #include <QElapsedTimer>
+ #include <QMessageBox>
+-#include <QLibraryInfo>
+ 
+ // Local includes
+ 
+@@ -155,14 +154,12 @@ void PluginManager::addParseRunnerPlugin(const ParseRunnerPlugin* plugin)
+ 
+ void PluginManager::blacklistPlugin(const QString& filename)
+ {
+-    PluginManagerPrivate::m_blacklist << QLibraryInfo::path(QLibraryInfo::PluginsPath) +
+-                                         QString::fromUtf8("/marble/") + filename;
++    PluginManagerPrivate::m_blacklist << QString::fromUtf8("/app/lib/plugins/marble/") + filename;
+ }
+ 
+ void PluginManager::whitelistPlugin(const QString& filename)
+ {
+-    PluginManagerPrivate::m_whitelist << QLibraryInfo::path(QLibraryInfo::PluginsPath) +
+-                                         QString::fromUtf8("/marble/") + filename;
++    PluginManagerPrivate::m_whitelist << QString::fromUtf8("/app/lib/plugins/marble/") + filename;
+ }
+ 
+ /**
+@@ -243,8 +240,7 @@ void PluginManagerPrivate::loadPlugins()
+     for (const QString& fileName : std::as_const(pluginFileNameList))
+     {
+         QString const baseName    = QFileInfo(fileName).baseName();
+-        QString const libBaseName = QLibraryInfo::path(QLibraryInfo::PluginsPath) +
+-                                    QString::fromUtf8("/marble/")                 +
++        QString const libBaseName = QString::fromUtf8("/app/lib/plugins/marble/") +
+                                     QFileInfo(fileName).baseName();
+ 
+         if (!m_whitelist.isEmpty() && !m_whitelist.contains(baseName) && !m_whitelist.contains(libBaseName))
+-- 
+2.53.0
+
